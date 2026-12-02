@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "pages:build": "@cloudflare/next-on-pages",
+    "pages:build": "next-on-pages",
     "build:content": "node scripts/build-content.mjs",
     "prebuild": "npm run build:content",
     "predev": "npm run build:content"
