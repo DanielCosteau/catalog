@@ -11,6 +11,7 @@ import {
   getIndustries,
   getMetrics,
 } from "@/lib/content";
+import { pluralRu } from "@/lib/utils";
 import { photos } from "@/lib/visuals";
 
 const partners = [
@@ -68,11 +69,18 @@ export default function HomePage() {
                 </Link>
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-fog">
-                <span>{industries.length} индустрии</span>
+                <span>
+                  {industries.length}{" "}
+                  {pluralRu(industries.length, "индустрия", "индустрии", "индустрий")}
+                </span>
                 <span className="h-1 w-1 rounded-full bg-line" />
-                <span>{brands.length} брендов</span>
+                <span>
+                  {brands.length} {pluralRu(brands.length, "бренд", "бренда", "брендов")}
+                </span>
                 <span className="h-1 w-1 rounded-full bg-line" />
-                <span>{cities} городов</span>
+                <span>
+                  {cities} {pluralRu(cities, "город", "города", "городов")}
+                </span>
               </div>
             </div>
           </div>

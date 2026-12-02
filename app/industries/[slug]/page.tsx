@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { BrandCard } from "@/components/brand-card";
 import { EditorialPhoto } from "@/components/editorial-photo";
 import { getBrandsByIndustry, getIndustries, getIndustryBySlug } from "@/lib/content";
+import { pluralRu } from "@/lib/utils";
 import { getIndustryPhoto } from "@/lib/visuals";
 
 export function generateStaticParams() {
@@ -57,7 +58,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <p className="mt-6 max-w-2xl text-lg leading-8 text-mute">{industry.summary}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <span className="bg-ink px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
-              {industry.stats}
+              {brands.length} {pluralRu(brands.length, "бренд", "бренда", "брендов")}
             </span>
             <span className="border border-line px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-mute">
               {industry.strapline}

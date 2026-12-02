@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Industry } from "@/lib/content";
 import { getBrandCountByIndustry } from "@/lib/content";
+import { pluralRu } from "@/lib/utils";
 import { getIndustryAltPhoto, getIndustryPhoto } from "@/lib/visuals";
 
 export function IndustryCard({ industry, index = 0 }: { industry: Industry; index?: number }) {
@@ -14,7 +15,8 @@ export function IndustryCard({ industry, index = 0 }: { industry: Industry; inde
           {industry.title}
         </h3>
         <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mute">
-          {String(count).padStart(2, "0")} / брендов
+          {String(count).padStart(2, "0")}{" "}
+          {pluralRu(count, "бренд", "бренда", "брендов")}
         </span>
       </div>
 

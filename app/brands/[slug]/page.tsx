@@ -152,8 +152,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
             <ArrowUpRight className="h-4 w-4" />
           </a>
           <p className="mt-4 text-xs leading-6 text-fog">
-            В демо-версии ссылка ведёт на заглушку. На следующем этапе сюда подключается реальный
-            контакт бренда.
+            Прямые контакты уточняются. Напишите нам — поможем связаться с командой бренда.
           </p>
         </div>
       </section>

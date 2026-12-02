@@ -1,3 +1,4 @@
+import { getBrands } from "@/lib/content";
 import type { Brand, Industry } from "@/lib/content";
 
 export const photos = {
@@ -49,7 +50,10 @@ function hashString(value: string) {
 
 export function getBrandPhoto(brand: Brand) {
   const set = industryPhotos[brand.industry] ?? photos.fashion;
-  return set[hashString(brand.slug) % set.length];
+  const siblings = getBrands().filter((item) => item.industry === brand.industry);
+  const index = siblings.findIndex((item) => item.slug === brand.slug);
+
+  return set[(index >= 0 ? index : hashString(brand.slug)) % set.length];
 }
 
 export function getBrandGradient(brand: Brand) {
