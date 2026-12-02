@@ -1,98 +1,154 @@
 import Link from "next/link";
-import { ArrowLeft, LockKeyhole, ShieldCheck, Waypoints } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BadgeCheck, FileCheck2, Send } from "lucide-react";
 import Registry from "@/content/pages/registry.mdx";
-import { getMetrics, getTimeline } from "@/lib/content";
+import { getBrands, getMetrics } from "@/lib/content";
 
 export const metadata = {
-  title: "Реестр и правовой контур",
+  title: "Реестр",
   description:
-    "Верификация брендов, согласия на обработку данных, публикационный workflow и контентный регламент платформы.",
+    "Как бренд попадает в каталог: заявка, проверка данных, согласование карточки и публикация.",
 };
+
+const steps = [
+  {
+    title: "Заявка",
+    text: "Расскажите о бренде, продукте и планах. Достаточно короткого письма и ссылок на профили.",
+    icon: Send,
+  },
+  {
+    title: "Проверка",
+    text: "Уточняем контакты, историю и состав команды, чтобы карточка была точной и полезной.",
+    icon: FileCheck2,
+  },
+  {
+    title: "Публикация",
+    text: "Собираем описание и визуальные материалы, согласовываем финальный вид и открываем профиль.",
+    icon: BadgeCheck,
+  },
+];
 
 export default function RegistryPage() {
   const metrics = getMetrics();
-  const timeline = getTimeline();
+  const brands = getBrands();
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+    <div className="mx-auto max-w-shell px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
       <Link
         href="/"
-        className="inline-flex items-center gap-2 border-2 border-ink bg-card px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] shadow-hard-sm transition hover:bg-ink hover:text-acid"
+        className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-mute transition hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" />
         На главную
       </Link>
 
-      <section className="mt-8 grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
-        <div className="space-y-6">
-          <p className="tech-label text-neon">Registry / compliance</p>
-          <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-5xl lg:text-6xl">
-            Верификация, право<span className="bg-acid px-2">и контур</span>
+      <section className="mt-10 grid gap-10 border-b border-line pb-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div>
+          <p className="mb-6 inline-flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-mute">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            реестр
+          </p>
+          <h1 className="display-tight max-w-4xl font-display text-5xl font-semibold text-ink sm:text-6xl lg:text-[7rem]">
+            проверенные <span className="text-accent">бренды</span>
           </h1>
-          <p className="max-w-xl text-base leading-8 text-mute sm:text-lg">
-            Этот раздел показывает, как проект соединяет визуальную витрину с государственным уровнем доверия:
-            модерация, права на контент, персональные данные, статус участника реестра и эксплуатационный чек-лист.
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-mute">
+            Реестр — это не бюрократическая форма, а понятный способ показать, что бренд реальный,
+            открытый к диалогу и готов публиковать актуальную информацию.
           </p>
         </div>
-        <div className="border-2 border-ink bg-card p-6 shadow-hard sm:p-8">
+
+        <div className="bg-accent-soft p-8 sm:p-10">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+            сейчас в каталоге
+          </p>
+          <div className="mt-6 flex items-baseline gap-3">
+            <p className="font-display text-6xl font-semibold tracking-tight text-ink">{brands.length}</p>
+            <p className="text-sm font-medium text-mute">брендов</p>
+          </div>
+          <div className="mt-6 space-y-3 border-t border-accent/15 pt-5 text-sm text-mute">
+            <p className="flex items-center justify-between gap-4">
+              <span>Проверенные профили</span>
+              <span className="font-semibold text-ink">{brands.filter((brand) => brand.verified).length}</span>
+            </p>
+            <p className="flex items-center justify-between gap-4">
+              <span>На проверке</span>
+              <span className="font-semibold text-ink">{brands.filter((brand) => !brand.verified).length}</span>
+            </p>
+            <p className="flex items-center justify-between gap-4">
+              <span>Индустрии</span>
+              <span className="font-semibold text-ink">3</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-14 grid gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-mute">как это устроено</p>
+          <div className="mt-8 space-y-8">
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+              return (
+                <div key={step.title} className="grid grid-cols-[auto_1fr] gap-5 border-t border-line pt-6">
+                  <div className="flex h-11 w-11 items-center justify-center bg-white text-accent">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+                        {step.title}
+                      </h2>
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-fog">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm leading-6 text-mute">{step.text}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="bg-white p-8 sm:p-10">
           <Registry />
         </div>
       </section>
 
-      <section className="mt-12 grid gap-6 md:grid-cols-3">
-        <div className="border-2 border-ink bg-mint p-6 shadow-hard">
-          <ShieldCheck className="h-8 w-8" />
-          <h2 className="mt-4 font-display text-lg font-extrabold uppercase">Consent orchestration</h2>
-          <p className="mt-3 text-sm leading-6 text-ink/80">
-            Согласия на обработку, публикацию и отзыв данных должны быть разнесены по сценариям и иметь прозрачный
-            журнал действий.
-          </p>
-        </div>
-        <div className="border-2 border-ink bg-electric p-6 text-paper shadow-hard">
-          <LockKeyhole className="h-8 w-8" />
-          <h2 className="mt-4 font-display text-lg font-extrabold uppercase">Content rights</h2>
-          <p className="mt-3 text-sm leading-6 text-paper/85">
-            Логотипы, фотографии, тексты и документы должны иметь понятное основание использования и статус проверки.
-          </p>
-        </div>
-        <div className="border-2 border-ink bg-acid p-6 shadow-hard">
-          <Waypoints className="h-8 w-8" />
-          <h2 className="mt-4 font-display text-lg font-extrabold uppercase">Release discipline</h2>
-          <p className="mt-3 text-sm leading-6 text-ink/80">
-            До релиза фиксируются контент, права, метрика, DNS, SSL, резервные копии и версия в репозитории.
-          </p>
+      <section className="mt-16">
+        <div className="grid gap-px border-t border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {metrics.map((metric) => (
+            <div key={metric.label} className="bg-paper py-6 pr-6">
+              <p className="font-display text-4xl font-semibold tracking-tight text-ink">{metric.value}</p>
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-mute">
+                {metric.label}
+              </p>
+              <p className="mt-3 text-sm leading-6 text-mute">{metric.note}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="mt-12 grid gap-6 lg:grid-cols-2">
-        <div className="border-2 border-ink bg-card p-6 shadow-hard sm:p-8">
-          <p className="tech-label text-mute">Key targets</p>
-          <div className="mt-6 grid gap-4">
-            {metrics.map((metric) => (
-              <div key={metric.label} className="border-2 border-ink/15 bg-paper p-5 transition hover:border-ink">
-                <p className="font-display text-3xl font-extrabold">{metric.value}</p>
-                <p className="mt-1 tech-label text-neon">{metric.label}</p>
-                <p className="mt-2 text-sm leading-6 text-ink/70">{metric.note}</p>
-              </div>
-            ))}
+      <section className="mt-16 bg-ink p-8 text-white sm:p-10 lg:p-14">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">
+              следующий шаг
+            </p>
+            <h2 className="display-tight mt-5 max-w-3xl font-display text-4xl font-semibold sm:text-5xl">
+              расскажите о своём бренде
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-7 text-white/60">
+              Напишите пару слов о команде и проекте. Мы ответим, зададим вопросы и предложим
+              удобный формат знакомства.
+            </p>
           </div>
-        </div>
-        <div className="border-2 border-ink bg-ink p-6 text-paper shadow-hard sm:p-8">
-          <p className="tech-label text-acid">Release contour</p>
-          <div className="mt-6 space-y-4">
-            {timeline.map((item, index) => (
-              <div key={item.phase} className="border-2 border-paper/20 p-5 transition hover:border-acid">
-                <div className="flex items-baseline justify-between gap-4">
-                  <p className="tech-label text-acid">{item.phase}</p>
-                  <span className="font-display text-xl font-extrabold text-paper/25">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-2 font-display text-lg font-extrabold uppercase">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-paper/70">{item.description}</p>
-              </div>
-            ))}
-          </div>
+          <a
+            href="mailto:hello@creative-registry.example"
+            className="inline-flex shrink-0 items-center justify-center gap-3 bg-white px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition hover:bg-accent hover:text-white"
+          >
+            Написать нам
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
         </div>
       </section>
     </div>

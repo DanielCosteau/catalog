@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import { getSiteConfig } from "@/lib/content";
 
 const navigation = [
-  { href: "#catalog", label: "Каталог" },
+  { href: "/#brands", label: "Каталог" },
+  { href: "/#industries", label: "Индустрии" },
+  { href: "/#about", label: "О проекте" },
   { href: "/registry", label: "Реестр" },
-  { href: "#audience", label: "Аудитория" },
-  { href: "#workflow", label: "Контур" },
 ];
 
 const site = getSiteConfig();
@@ -14,129 +14,179 @@ const site = getSiteConfig();
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-paper text-ink">
-      {/* Верхняя hazard-полоса в духе streetwear-маркировки */}
-      <div className="relative overflow-hidden border-b border-ink bg-ink px-4 py-2.5">
-        <div className="stripe-band absolute inset-0 opacity-[0.12]" />
-        <p className="relative text-center tech-label text-acid">
-          {site.region} · официальная витрина креативных брендов · реестр №64 · verified only
-        </p>
+      <div className="border-b border-line bg-white/70">
+        <div className="mx-auto flex max-w-shell items-center justify-between gap-4 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-mute sm:px-6 lg:px-10">
+          <p className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            {site.region}
+          </p>
+          <p className="hidden sm:block">Каталог креативных индустрий · 2026</p>
+          <p className="hidden lg:block">Мода · Гастрономия · Музыка</p>
+        </div>
       </div>
 
-      <header className="sticky top-0 z-30 border-b-2 border-ink bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-shell items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-10">
           <Link href="/" className="group flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 items-center justify-center border-2 border-ink bg-acid font-display text-base font-extrabold shadow-hard-sm transition group-hover:shadow-none">
+            <span className="inline-flex h-11 w-11 items-center justify-center bg-ink font-display text-sm font-semibold tracking-tight text-white transition group-hover:bg-accent">
               64
             </span>
             <span className="leading-tight">
-              <span className="block font-display text-sm font-extrabold uppercase tracking-tight">
+              <span className="block font-display text-sm font-semibold tracking-tight text-ink">
                 {site.shortName}
               </span>
-              <span className="block tech-label text-mute">Regional brand registry</span>
+              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-mute">
+                Саратовская область
+              </span>
             </span>
           </Link>
-          <nav className="hidden items-center gap-8 md:flex">
-            {navigation.map((item, index) => (
-              <a
+
+          <nav className="hidden items-center gap-8 lg:flex">
+            {navigation.map((item) => (
+              <Link
                 key={item.href}
                 href={item.href}
-                className="group relative text-xs font-bold uppercase tracking-[0.18em] text-ink/70 transition hover:text-ink"
+                className="link-line text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/70 transition hover:text-ink"
               >
-                <span className="mr-1.5 text-[10px] text-neon">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 {item.label}
-                <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-acid transition-all duration-300 group-hover:w-full" />
-              </a>
+              </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
-            <a
-              href="#search"
-              className="hidden h-11 w-11 items-center justify-center border-2 border-ink bg-card transition hover:bg-ink hover:text-paper sm:inline-flex"
-              aria-label="Поиск по каталогу"
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/registry"
+              className="hidden items-center gap-2 bg-ink px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-accent lg:inline-flex"
             >
-              <Search className="h-4 w-4" />
-            </a>
-            <a
-              href="#cta"
-              className="inline-flex items-center gap-2 border-2 border-ink bg-ink px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-acid transition hover:bg-acid hover:text-ink"
-            >
-              Подать заявку
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+              Стать участником
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+
+            <details className="group relative lg:hidden">
+              <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center border border-line bg-card text-ink">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Открыть меню</span>
+              </summary>
+              <div className="absolute right-0 top-14 z-50 w-60 border border-line bg-card p-2 shadow-soft">
+                {navigation.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink/75 transition hover:bg-paper hover:text-ink"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <Link
+                  href="/registry"
+                  className="mt-1 flex items-center justify-between bg-ink px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white"
+                >
+                  Стать участником
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </details>
           </div>
         </div>
       </header>
 
       <main>{children}</main>
 
-      <footer className="mt-20 border-t-2 border-ink bg-ink text-paper">
-        {/* Гигантская контурная надпись как на nn-creative / vitrine */}
-        <div className="overflow-hidden border-b border-paper/10 px-4 pt-14 sm:px-6 lg:px-8">
-          <p className="whitespace-nowrap font-display text-[16vw] font-extrabold uppercase leading-[0.85] tracking-tight text-outline lg:text-[11rem]">
-            Registry 64 ✦
-          </p>
-        </div>
+      <footer className="mt-24 bg-night text-white">
+        <div className="mx-auto max-w-shell px-4 pt-16 sm:px-6 lg:px-10 lg:pt-20">
+          <div className="flex flex-col gap-10 border-b border-white/15 pb-12 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-white/45">
+                {site.region}
+              </p>
+              <p className="display-tight mt-4 max-w-3xl font-display text-5xl font-semibold lowercase text-white sm:text-6xl lg:text-[5.5rem]">
+                креативные индустрии
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/#brands"
+                className="bg-white px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink transition hover:bg-accent hover:text-white"
+              >
+                Смотреть каталог
+              </Link>
+              <Link
+                href="/registry"
+                className="border border-white/30 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition hover:border-white"
+              >
+                Подать заявку
+              </Link>
+            </div>
+          </div>
 
-        <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
-          <div className="space-y-5">
-            <p className="font-display text-2xl font-extrabold uppercase leading-tight">
-              Каталог брендов<span className="text-acid">.</span>
-            </p>
-            <p className="max-w-md text-sm leading-6 text-paper/70">
-              {site.name}. Витрина, официальный реестр и доверенная точка входа для брендов, покупателей и партнёров.
-            </p>
-            <p className="tech-label text-acid">Streetwear energy · Registry discipline</p>
-          </div>
-          <div className="space-y-3 text-sm">
-            <p className="tech-label text-paper/40">Разделы</p>
-            <div className="space-y-2">
-              <Link href="/registry" className="block text-paper/80 transition hover:text-acid">
-                Реестр и право
+          <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-4">
+              <p className="font-display text-xl font-semibold">{site.shortName}</p>
+              <p className="max-w-xs text-sm leading-6 text-white/55">{site.description}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
+                Мода · Гастрономия · Музыка
+              </p>
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
+                Разделы
+              </p>
+              {navigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="block text-white/70 transition hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
+                Индустрии
+              </p>
+              <Link href="/industries/moda" className="block text-white/70 transition hover:text-white">
+                Мода
               </Link>
-              <a href="#catalog" className="block text-paper/80 transition hover:text-acid">
-                Отрасли
-              </a>
-              <a href="#brands" className="block text-paper/80 transition hover:text-acid">
-                Бренды
-              </a>
-              <a href="#audience" className="block text-paper/80 transition hover:text-acid">
-                Персоны
-              </a>
-            </div>
-          </div>
-          <div className="space-y-3 text-sm">
-            <p className="tech-label text-paper/40">Ключевые CTA</p>
-            <div className="space-y-2">
-              <a href="#cta" className="block text-paper/80 transition hover:text-acid">
-                Стать участником реестра
-              </a>
-              <a href="#catalog" className="block text-paper/80 transition hover:text-acid">
-                Найти в каталоге
-              </a>
-              <Link href="/registry" className="block text-paper/80 transition hover:text-acid">
-                Изучить регламент
+              <Link
+                href="/industries/gastronomy"
+                className="block text-white/70 transition hover:text-white"
+              >
+                Гастрономия
+              </Link>
+              <Link href="/industries/music" className="block text-white/70 transition hover:text-white">
+                Музыка
               </Link>
             </div>
-          </div>
-          <div className="space-y-3 text-sm">
-            <p className="tech-label text-paper/40">Статус системы</p>
-            <div className="space-y-2 text-paper/80">
-              <p className="flex items-center gap-2">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-mint" /> Uptime 99.9%
+
+            <div className="space-y-3 text-sm">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
+                Связь
               </p>
-              <p className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-acid" /> Moderation queue: open
-              </p>
-              <p className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-neon" /> Demo data set
-              </p>
+              <a
+                href="mailto:hello@creative-registry.example"
+                className="block text-white/70 transition hover:text-white"
+              >
+                hello@creative-registry.example
+              </a>
+              <p className="text-white/45">Партнёрства, коллаборации и заявки на участие</p>
+              <div className="flex gap-4 pt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
+                <a href="#" className="transition hover:text-white">
+                  Telegram
+                </a>
+                <a href="#" className="transition hover:text-white">
+                  VK
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="border-t border-paper/15 px-4 py-5 text-center tech-label text-paper/45 sm:px-6 lg:px-8">
-          © {new Date().getFullYear()} · 152-ФЗ ready · Law 63-ЗСО · Данные демонстрационные
+
+          <div className="flex flex-col gap-3 border-t border-white/15 py-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} · Каталог креативных индустрий</p>
+            <p>Саратовская область · Данные демонстрационные</p>
+          </div>
         </div>
       </footer>
     </div>

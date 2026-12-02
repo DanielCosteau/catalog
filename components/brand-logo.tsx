@@ -1,12 +1,12 @@
 const palette = [
-  { bg: "#FF3D2E", fg: "#101010" },
-  { bg: "#D4FF3F", fg: "#101010" },
-  { bg: "#3D5AFE", fg: "#FFFFFF" },
-  { bg: "#00E08A", fg: "#101010" },
-  { bg: "#FF8A00", fg: "#101010" },
-  { bg: "#FF2E88", fg: "#FFFFFF" },
-  { bg: "#101010", fg: "#D4FF3F" },
-  { bg: "#8E5AF7", fg: "#FFFFFF" },
+  { bg: "#f6e6f2", fg: "#a50074" },
+  { bg: "#efeae1", fg: "#121212" },
+  { bg: "#fde7df", fg: "#e63811" },
+  { bg: "#fff1d8", fg: "#8a5200" },
+  { bg: "#e8e4f8", fg: "#4b3a8c" },
+  { bg: "#121212", fg: "#ffffff" },
+  { bg: "#f3d9ee", fg: "#a50074" },
+  { bg: "#e3efe7", fg: "#1d6b48" },
 ];
 
 function hashString(value: string) {
@@ -35,14 +35,14 @@ export function BrandLogo({
     .join("");
 
   const dims = {
-    sm: "h-12 w-12 text-base",
-    md: "h-16 w-16 text-xl",
+    sm: "h-10 w-10 text-sm",
+    md: "h-14 w-14 text-lg",
     lg: "h-24 w-24 text-3xl",
   }[size];
 
   return (
     <span
-      className={`${dims} inline-flex shrink-0 items-center justify-center border-2 border-ink font-display font-bold uppercase leading-none tracking-tight`}
+      className={`${dims} inline-flex shrink-0 items-center justify-center border border-line font-display font-semibold uppercase leading-none tracking-tight`}
       style={{ background: colors.bg, color: colors.fg }}
       aria-hidden
     >

@@ -1,9 +1,7 @@
 import { industries } from "./generated/industries";
 import { brands } from "./generated/brands";
 import { metrics } from "./generated/metrics";
-import { personas } from "./generated/personas";
 import { faq } from "./generated/faq";
-import { timeline } from "./generated/timeline";
 import { site } from "./generated/site";
 
 export type Industry = {
@@ -39,23 +37,9 @@ export type Metric = {
   note: string;
 };
 
-export type Persona = {
-  name: string;
-  role: string;
-  goal: string;
-  barrier: string;
-  trust: string;
-};
-
 export type FAQ = {
   question: string;
   answer: string;
-};
-
-export type TimelineItem = {
-  phase: string;
-  title: string;
-  description: string;
 };
 
 export type SiteConfig = {
@@ -86,20 +70,16 @@ export function getBrandsByIndustry(industry: string) {
   return getBrands().filter((item) => item.industry === industry);
 }
 
+export function getBrandCountByIndustry(industry: string) {
+  return getBrandsByIndustry(industry).length;
+}
+
 export function getMetrics(): Metric[] {
   return metrics as unknown as Metric[];
 }
 
-export function getPersonas(): Persona[] {
-  return personas as unknown as Persona[];
-}
-
 export function getFaq(): FAQ[] {
   return faq as unknown as FAQ[];
-}
-
-export function getTimeline(): TimelineItem[] {
-  return timeline as unknown as TimelineItem[];
 }
 
 export function getSiteConfig(): SiteConfig {

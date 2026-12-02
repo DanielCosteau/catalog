@@ -1,37 +1,47 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Industry } from "@/lib/content";
-
-const accents = ["bg-acid", "bg-electric text-paper", "bg-neon text-paper", "bg-mint", "bg-punch text-paper"];
+import { getBrandCountByIndustry } from "@/lib/content";
+import { getIndustryAltPhoto, getIndustryPhoto } from "@/lib/visuals";
 
 export function IndustryCard({ industry, index = 0 }: { industry: Industry; index?: number }) {
-  const accent = accents[index % accents.length];
+  const count = getBrandCountByIndustry(industry.slug);
 
   return (
-    <Link
-      href={`/industries/${industry.slug}`}
-      className="group relative flex h-full flex-col justify-between border-2 border-ink bg-card p-5 shadow-hard transition duration-200 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-lift"
-    >
-      {/* Крупный номер отрасли в духе streetwear-принтов */}
-      <span className="pointer-events-none absolute -right-1 -top-4 select-none font-display text-[5.5rem] font-extrabold leading-none text-line transition group-hover:text-acid">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-
-      <div className="relative space-y-4">
-        <div className={`inline-flex border-2 border-ink px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] ${accent}`}>
-          {industry.stats}
-        </div>
-        <div className="space-y-2 pt-2">
-          <h3 className="font-display text-2xl font-extrabold uppercase leading-tight tracking-tight text-ink">
-            {industry.title}
-          </h3>
-          <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-mute">{industry.strapline}</p>
-          <p className="text-sm leading-6 text-ink/70">{industry.summary}</p>
-        </div>
+    <Link href={`/industries/${industry.slug}`} className="group block">
+      <div className="flex items-baseline justify-between gap-4 border-t border-ink/20 pt-4">
+        <h3 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          {industry.title}
+        </h3>
+        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mute">
+          {String(count).padStart(2, "0")} / брендов
+        </span>
       </div>
-      <div className="relative mt-6 flex items-end justify-between gap-4 border-t-2 border-dashed border-line pt-4">
-        <p className="text-sm leading-6 text-ink/75">{industry.spotlight}</p>
-        <ArrowUpRight className="h-5 w-5 shrink-0 text-fog transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+
+      <div className="relative mt-4 aspect-[4/5] overflow-hidden bg-cream">
+        <div
+          className="editorial-image image-zoom absolute inset-0 transition-opacity duration-500 group-hover:opacity-0"
+          style={{ backgroundImage: `url(${getIndustryPhoto(industry, index)})` }}
+        />
+        <div
+          className="editorial-image absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          style={{ backgroundImage: `url(${getIndustryAltPhoto(industry, index)})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
+        <div
+          className="absolute inset-x-0 bottom-0 p-5"
+          style={{ background: "linear-gradient(to top, rgba(0,0,0,0.55), transparent)" }}
+        >
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
+            {industry.strapline}
+          </p>
+          <div className="mt-2 flex items-center justify-between gap-4">
+            <p className="text-sm font-medium leading-5 text-white/90">{industry.spotlight}</p>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-ink transition duration-300 group-hover:bg-accent group-hover:text-white">
+              <ArrowUpRight className="h-4 w-4" />
+            </span>
+          </div>
+        </div>
       </div>
     </Link>
   );

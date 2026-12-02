@@ -5,7 +5,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h2: ({ className, ...props }) => (
       <h2
         className={[
-          "font-display text-2xl font-extrabold uppercase leading-tight tracking-tight text-ink sm:text-3xl",
+          "mt-10 font-display text-2xl font-semibold leading-tight tracking-tight text-ink first:mt-0 sm:text-3xl",
           className,
         ]
           .filter(Boolean)
@@ -15,25 +15,19 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     p: ({ className, ...props }) => (
       <p
-        className={["text-base leading-7 text-ink/75 sm:text-lg", className].filter(Boolean).join(" ")}
-        {...props}
-      />
-    ),
-    ul: ({ className, ...props }) => (
-      <ul
-        className={[
-          "space-y-3 rounded-board border-2 border-dashed border-ink/25 bg-paper p-5 text-sm leading-6 text-ink/75 sm:text-base",
-          className,
-        ]
+        className={["mt-4 text-base leading-7 text-mute sm:text-lg sm:leading-8", className]
           .filter(Boolean)
           .join(" ")}
         {...props}
       />
     ),
+    ul: ({ className, ...props }) => (
+      <ul className={["mt-6 space-y-3", className].filter(Boolean).join(" ")} {...props} />
+    ),
     li: ({ className, ...props }) => (
       <li
         className={[
-          "flex gap-3 marker:hidden before:mt-1 before:h-2.5 before:w-2.5 before:shrink-0 before:rotate-45 before:bg-acid before:outline before:outline-2 before:-outline-offset-1 before:outline-ink before:content-['']",
+          "flex gap-3 text-base leading-7 text-mute before:mt-2.5 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-accent before:content-['']",
           className,
         ]
           .filter(Boolean)
@@ -42,7 +36,15 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       />
     ),
     strong: ({ className, ...props }) => (
-      <strong className={["font-bold text-ink", className].filter(Boolean).join(" ")} {...props} />
+      <strong className={["font-semibold text-ink", className].filter(Boolean).join(" ")} {...props} />
+    ),
+    a: ({ className, ...props }) => (
+      <a
+        className={["text-ink underline decoration-line underline-offset-4 transition hover:decoration-accent", className]
+          .filter(Boolean)
+          .join(" ")}
+        {...props}
+      />
     ),
     ...components,
   };
